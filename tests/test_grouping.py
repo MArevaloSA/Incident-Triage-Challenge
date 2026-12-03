@@ -229,6 +229,19 @@ def test_req03_orphan_ok_is_in_no_group_and_does_not_change_last_seen():
     assert group.status == "open"
 
 
+def test_req03_orphan_ok_does_not_extend_the_group_window():
+    # The ok for web-2 (never opened) at 10:08 is discarded and must not move
+    # the window: the 10:17 open is 17 min after 10:00 and starts a new group.
+    alerts = [
+        alert("10:00", host="web-1", severity="warning"),
+        alert("10:08", host="web-2", severity="ok"),
+        alert("10:17", host="web-1", severity="warning"),
+    ]
+    groups = build_groups(alerts)
+    assert len(groups) == 2
+    assert [g.first_seen for g in groups] == [ts("10:00"), ts("10:17")]
+
+
 def test_req03_ok_before_any_open_of_the_key_is_orphan_even_if_key_opens_later():
     alerts = [
         alert("10:00", severity="ok"),
@@ -359,14 +372,15 @@ def test_req03_status_open_when_only_opens():
 
 
 def _mixed_alerts():
+    # The "web" events are out of time order and cross the 10-minute gap.
     return [
+        alert("10:40", "web", "web-1", "cpu", "warning"),
         alert("10:00", "web", "web-1", "cpu", "critical"),
         alert("10:00", "web", "web-1", "cpu", "critical"),
         alert("10:02", "web", "web-2", "cpu", "critical"),
         alert("10:01", "db", "db-1", "lag", "warning"),
         alert("10:05", "db", "db-1", "lag", "ok"),
         alert("11:30", "api", "api-1", "http", "error"),
-        alert("10:40", "web", "web-1", "cpu", "warning"),
     ]
 
 
@@ -378,6 +392,23 @@ def test_req03_unsorted_input_gives_same_result_as_timestamp_sorted_input():
     unsorted = _mixed_alerts()
     presorted = sorted(unsorted, key=lambda a: a.timestamp)
     assert build_groups(unsorted) == build_groups(presorted)
+
+
+def test_req03_out_of_order_events_crossing_the_gap_group_as_if_sorted():
+    # Input order 10:30, 10:00, 10:05: without a timestamp presort the 10:00
+    # event would be seen 30 min after 10:30 and start its own group.
+    unsorted = [
+        alert("10:30", host="web-1"),
+        alert("10:00", host="web-2"),
+        alert("10:05", host="web-3"),
+    ]
+    presorted = sorted(unsorted, key=lambda a: a.timestamp)
+    groups = build_groups(unsorted)
+    assert groups == build_groups(presorted)
+    assert [[u.alert.timestamp for u in g.alerts] for g in groups] == [
+        [ts("10:00"), ts("10:05")],
+        [ts("10:30")],
+    ]
 
 
 def test_req03_ids_are_sequential_and_ordered_by_first_seen_service_smallest_key():
