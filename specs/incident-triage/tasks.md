@@ -38,7 +38,7 @@
   - The module imports only stdlib and reads no env vars directly (env passed in).
 - Depends on: T-01
 - Reviewers: reviewer, security-reviewer
-- Status: blocked
+- Status: in-review
 
 ### T-03 Grouping: exact dedup, per-service gap grouping, ok handling, status, ids
 - Covers: REQ-02, REQ-03
