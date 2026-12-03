@@ -82,7 +82,7 @@
   - `score(group) -> Incident` maps a group to the `Incident` model (every spec field except `summary`). `severity.py` does not build, sort, filter or serialize, and imports no `summary`/`service`/`api`/`cli`.
 - Depends on: T-03
 - Reviewers: reviewer
-- Status: in-review
+- Status: done
 
 ### T-05 Flapping detection and integration with grouping
 - Covers: REQ-08, REQ-03
@@ -98,7 +98,7 @@
   - All earlier tests still pass (`pytest`).
 - Depends on: T-04
 - Reviewers: reviewer
-- Status: todo
+- Status: in-review
 
 ### T-06 Summary: exact template, LLM mode with stubbed client, lazy cache
 - Covers: REQ-06
