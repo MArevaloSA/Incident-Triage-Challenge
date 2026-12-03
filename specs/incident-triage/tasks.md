@@ -120,7 +120,7 @@
   - `summary.py` contains no JSON serializer and imports no `service`/`api`/`cli`.
 - Depends on: T-05
 - Reviewers: reviewer, security-reviewer
-- Status: in-review
+- Status: done
 
 ### T-07 Service facade: build, sort, filter, find, serializer, summary wiring
 - Covers: REQ-02, REQ-05, REQ-06
@@ -136,7 +136,7 @@
   - `service.py` re-exports `resolve_alerts_path`, so api and cli need no other package module.
 - Depends on: T-06
 - Reviewers: reviewer, security-reviewer
-- Status: todo
+- Status: in-review
 
 ### T-08 API (FastAPI) and CLI (argparse) on the service facade
 - Covers: REQ-05, REQ-01
