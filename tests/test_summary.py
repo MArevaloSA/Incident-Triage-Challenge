@@ -266,6 +266,9 @@ UNSAFE_SAMPLES = [
     chr(0x85),
     chr(0x9B),
     chr(0x9F),
+    chr(0x061C),
+    chr(0x200E),
+    chr(0x200F),
     chr(0x2028),
     chr(0x2029),
     chr(0x202A),
@@ -285,6 +288,10 @@ SAFE_SAMPLES = [
     chr(0x20),
     chr(0xA0),
     chr(0xA1),
+    chr(0x061B),
+    chr(0x061D),
+    chr(0x200D),
+    chr(0x2010),
     chr(0x2027),
     chr(0x202F),
     chr(0x2065),
@@ -712,6 +719,26 @@ def test_prompt_messages_equal_after_the_cut_count_once():
     messages = ["G" * 500 + "1", "G" * 500 + "2", "other"]
     data = json.loads(data_block(build_user_prompt(with_messages(messages))))
     assert data["alert_messages"] == ["G" * 500, "other"]
+
+
+def test_prompt_cuts_each_host_and_check_name():
+    incident = dataclasses.replace(
+        fixture_a(),
+        hosts=("h" * 200_000, "short-host", "x" * 500, "y" * 501),
+        checks=("c" * 200_000, "short-check", "z" * 500, "w" * 501),
+    )
+    prompt = build_user_prompt(incident)
+    data = json.loads(data_block(prompt))
+    assert data["hosts"] == ["h" * 500, "short-host", "x" * 500, "y" * 500]
+    assert data["checks"] == ["c" * 500, "short-check", "z" * 500, "w" * 500]
+    assert len(prompt) < 6_000
+
+
+def test_prompt_leaves_host_and_check_names_of_500_chars_untouched():
+    host, check = "a" * 499 + "b", "c" * 499 + "d"
+    incident = dataclasses.replace(fixture_a(), hosts=(host,), checks=(check,))
+    data = json.loads(data_block(build_user_prompt(incident)))
+    assert data["hosts"] == [host] and data["checks"] == [check]
 
 
 def test_prompt_does_not_send_the_incident_id():

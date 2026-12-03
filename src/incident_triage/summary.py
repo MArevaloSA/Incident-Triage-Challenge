@@ -35,9 +35,11 @@ TEMPLATE_MODE = "template"
 
 _ELLIPSIS = "..."
 
-# C0 controls, DEL, C1 controls, U+2028/2029, bidi embeddings/overrides and isolates.
+# C0 controls, DEL, C1 controls, U+2028/2029, bidi marks (U+061C, U+200E, U+200F),
+# bidi embeddings/overrides and isolates.
 _UNSAFE_CHARS = re.compile(
-    r"[\u0000-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]"
+    r"[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u2028\u2029\u202a-\u202e"
+    r"\u2066-\u2069]"
 )
 
 DATA_BLOCK_START = "<incident_data>"
@@ -103,9 +105,10 @@ def _unique_messages(incident: Incident) -> list[str]:
 def build_user_prompt(incident: Incident) -> str:
     """The user message: the incident as JSON data inside a delimited block.
 
-    Only alert-derived fields are included. `<` and `>` are escaped inside the
-    JSON so no alert text can contain the closing delimiter, and JSON string
-    escaping keeps every message on one quoted line.
+    Only alert-derived fields are included. Each host and check name is cut to
+    MAX_PROMPT_MESSAGE_LEN characters, like the messages. `<` and `>` are
+    escaped inside the JSON so no alert text can contain the closing delimiter,
+    and JSON string escaping keeps every message on one quoted line.
     """
     data = {
         "service": incident.service,
@@ -113,8 +116,8 @@ def build_user_prompt(incident: Incident) -> str:
         "severity_reason": incident.severity_reason,
         "status": incident.status,
         "flapping": incident.flapping,
-        "hosts": list(incident.hosts),
-        "checks": list(incident.checks),
+        "hosts": [h[:MAX_PROMPT_MESSAGE_LEN] for h in incident.hosts],
+        "checks": [c[:MAX_PROMPT_MESSAGE_LEN] for c in incident.checks],
         "first_seen": format_ts(incident.first_seen),
         "last_seen": format_ts(incident.last_seen),
         "alert_count": incident.alert_count,
