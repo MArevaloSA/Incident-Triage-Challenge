@@ -305,7 +305,8 @@ def test_literal_lone_surrogate_escape_in_message_is_rejected(tmp_path):
 
 
 def test_valid_surrogate_pair_escape_is_accepted(tmp_path):
-    raw = line(message="ok \U0001f600")  # json.dumps writes 😀
+    raw = line(message="ok \U0001f600")  # default ensure_ascii: escaped pair
+    assert "\\ud83d" in raw
     result = load_alerts(write(tmp_path, [raw]))
     assert result.rejected == 0
     assert result.alerts[0].message == "ok \U0001f600"
