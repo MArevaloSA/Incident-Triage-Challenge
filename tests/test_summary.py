@@ -23,6 +23,7 @@ from incident_triage.severity import score
 from incident_triage.summary import (
     DEFAULT_MODEL,
     LLM_TIMEOUT_S,
+    MAX_PROMPT_MESSAGE_LEN,
     SUMMARY_MAX_LEN,
     Summarizer,
     build_user_prompt,
@@ -246,7 +247,90 @@ def test_template_has_no_newline_even_if_input_fields_do():
     incident = dataclasses.replace(single_alert_incident(), service="a\nb\r\nc")
     result = template_summary(incident)
     assert "\n" not in result and "\r" not in result
-    assert "a b c" in result
+    assert "a b  c" in result  # each of CR and LF becomes one space
+
+
+ESC = chr(0x1B)
+BEL = chr(0x07)
+# every character the cleaning step must replace, one representative per range
+UNSAFE_SAMPLES = [
+    chr(0x00),
+    chr(0x07),
+    chr(0x09),
+    chr(0x0A),
+    chr(0x0D),
+    chr(0x1B),
+    chr(0x1F),
+    chr(0x7F),
+    chr(0x80),
+    chr(0x85),
+    chr(0x9B),
+    chr(0x9F),
+    chr(0x2028),
+    chr(0x2029),
+    chr(0x202A),
+    chr(0x202B),
+    chr(0x202C),
+    chr(0x202D),
+    chr(0x202E),
+    chr(0x2066),
+    chr(0x2067),
+    chr(0x2068),
+    chr(0x2069),
+]
+# neighbours of the ranges that must be left alone
+SAFE_SAMPLES = [
+    " ",
+    "e",
+    chr(0x20),
+    chr(0xA0),
+    chr(0xA1),
+    chr(0x2027),
+    chr(0x202F),
+    chr(0x2065),
+    chr(0x206A),
+]
+
+
+def has_unsafe(text):
+    return any(c in text for c in UNSAFE_SAMPLES)
+
+
+def test_template_output_has_no_escape_or_bell():
+    incident = dataclasses.replace(
+        single_alert_incident(),
+        service=f"a{ESC}[2Jb",
+        checks=(f"c{BEL}d",),
+    )
+    result = template_summary(incident)
+    assert ESC not in result and BEL not in result
+    assert "a [2Jb" in result and "c d" in result
+
+
+@pytest.mark.parametrize("char", UNSAFE_SAMPLES)
+def test_template_replaces_each_unsafe_char_with_one_space(char):
+    incident = dataclasses.replace(single_alert_incident(), service=f"a{char}b")
+    result = template_summary(incident)
+    assert char not in result
+    assert "a b: 1 alert" in result
+
+
+def test_template_keeps_neighbouring_safe_characters():
+    service = "a" + "".join(SAFE_SAMPLES) + "b"
+    incident = dataclasses.replace(single_alert_incident(), service=service)
+    assert f"{service}: 1 alert" in template_summary(incident)
+
+
+def test_template_cleans_before_the_397_cut():
+    # control characters do not change the length, so the cut point is the same
+    incident = dataclasses.replace(
+        single_alert_incident(), service="s" * 300 + ESC * 300
+    )
+    result = template_summary(incident)
+    assert len(result) == SUMMARY_MAX_LEN
+    assert result.endswith("...")
+    assert not has_unsafe(result)
+    assert "s" * 300 + " " * 10 in result
 
 
 # --- no key / forced template ---------------------------------------------
@@ -317,7 +401,48 @@ def test_llm_200_chars_with_newlines_replaced_by_spaces():
 
 def test_llm_internal_newlines_become_spaces():
     summarizer, _ = llm_summarizer(StubClient(text="line one\nline two\r\nline three"))
-    assert summarizer.summarize(fixture_a()) == "line one line two line three"
+    # each of CR and LF becomes one space
+    assert summarizer.summarize(fixture_a()) == "line one line two  line three"
+
+
+def test_llm_escape_sequences_are_removed_from_the_output():
+    osc52 = f"{ESC}]52;c;aGVsbG8={BEL}"
+    text = f"Web is down {ESC}[2J{osc52} on {chr(0x202E)}three hosts."
+    summarizer, _ = llm_summarizer(StubClient(text=text))
+    result = summarizer.summarize(fixture_a())
+    assert not has_unsafe(result)
+    assert ESC not in result and BEL not in result and chr(0x202E) not in result
+    assert result.startswith("Web is down ")
+    assert result.endswith("three hosts.")
+
+
+@pytest.mark.parametrize("char", UNSAFE_SAMPLES)
+def test_llm_each_unsafe_char_becomes_one_space(char):
+    summarizer, _ = llm_summarizer(StubClient(text=f"a{char}b"))
+    assert summarizer.summarize(fixture_a()) == "a b"
+
+
+def test_llm_text_made_only_of_unsafe_chars_falls_back_to_template():
+    # cleaned, then stripped, then found empty
+    text = ESC + BEL + chr(0x202E) + chr(0x2028)
+    summarizer, _ = llm_summarizer(StubClient(text=text))
+    assert summarizer.summarize(fixture_a()) == FIXTURE_A
+
+
+def test_llm_length_check_runs_after_cleaning_and_stripping():
+    # 400 visible characters wrapped in control characters are accepted
+    text = ESC + "y" * 400 + chr(0x202E) + "\n"
+    summarizer, _ = llm_summarizer(StubClient(text=text))
+    assert summarizer.summarize(fixture_a()) == "y" * 400
+    # an unsafe character inside a 401-character text still falls back
+    summarizer, _ = llm_summarizer(StubClient(text="y" * 200 + ESC + "y" * 200))
+    assert summarizer.summarize(fixture_a()) == FIXTURE_A
+
+
+def test_fixtures_a_and_b_are_unchanged_by_cleaning():
+    assert not has_unsafe(FIXTURE_A) and not has_unsafe(FIXTURE_B)
+    assert template_summary(fixture_a()) == FIXTURE_A
+    assert template_summary(fixture_b()) == FIXTURE_B
 
 
 def test_llm_exactly_400_chars_is_accepted():
@@ -545,6 +670,50 @@ def test_prompt_skips_empty_messages():
     assert data["alert_messages"] == ["real"]
 
 
+def test_prompt_message_length_constant():
+    assert MAX_PROMPT_MESSAGE_LEN == 500
+
+
+def test_prompt_cuts_a_huge_message():
+    huge = "A" * 200_000
+    prompt = build_user_prompt(with_messages([huge]))
+    overhead = len(build_user_prompt(with_messages(["m"])))
+    assert len(prompt) < 10 * MAX_PROMPT_MESSAGE_LEN + overhead
+    assert len(prompt) < 2_000
+    data = json.loads(data_block(prompt))
+    assert data["alert_messages"] == ["A" * MAX_PROMPT_MESSAGE_LEN]
+    assert "A" * MAX_PROMPT_MESSAGE_LEN in prompt  # the cut text is there
+    assert "A" * (MAX_PROMPT_MESSAGE_LEN + 1) not in prompt
+
+
+def test_prompt_size_is_bounded_with_ten_huge_messages():
+    messages = [f"{i}" + "B" * 100_000 for i in range(15)]
+    prompt = build_user_prompt(with_messages(messages))
+    overhead = len(build_user_prompt(with_messages(["m"])))
+    data = json.loads(data_block(prompt))
+    assert len(data["alert_messages"]) == 10
+    assert all(len(m) == MAX_PROMPT_MESSAGE_LEN for m in data["alert_messages"])
+    assert len(prompt) < 10 * MAX_PROMPT_MESSAGE_LEN + overhead + 10 * 10
+
+
+def test_prompt_message_of_exactly_500_chars_is_untouched():
+    exact = "C" * 499 + "D"
+    assert len(exact) == MAX_PROMPT_MESSAGE_LEN
+    data = json.loads(data_block(build_user_prompt(with_messages([exact]))))
+    assert data["alert_messages"] == [exact]
+
+
+def test_prompt_message_of_501_chars_loses_only_the_last_char():
+    data = json.loads(data_block(build_user_prompt(with_messages(["E" * 500 + "F"]))))
+    assert data["alert_messages"] == ["E" * 500]
+
+
+def test_prompt_messages_equal_after_the_cut_count_once():
+    messages = ["G" * 500 + "1", "G" * 500 + "2", "other"]
+    data = json.loads(data_block(build_user_prompt(with_messages(messages))))
+    assert data["alert_messages"] == ["G" * 500, "other"]
+
+
 def test_prompt_does_not_send_the_incident_id():
     assert "INC-0001" not in build_user_prompt(fixture_a())
 
@@ -628,8 +797,13 @@ def test_key_never_in_logs_or_output_on_success(caplog):
 
 def test_key_not_exposed_through_summarizer_attributes_or_repr():
     summarizer, _ = llm_summarizer(StubClient(text="x"))
+    assert FAKE_KEY not in repr(summarizer)
     assert FAKE_KEY not in repr(summarizer.model)
     assert not hasattr(summarizer, "api_key")
+    attributes = vars(summarizer)
+    assert attributes  # the check below is not vacuous
+    for name, value in attributes.items():
+        assert FAKE_KEY not in str(value), name
 
 
 # --- invariants -------------------------------------------------------------
