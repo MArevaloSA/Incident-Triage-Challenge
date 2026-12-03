@@ -3,4 +3,7 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .env
+.env.*
+*.pem
+*.key
 .claude/settings.local.json
