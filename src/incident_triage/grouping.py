@@ -76,6 +76,15 @@ def _make_group(events: list[UniqueAlert], *, is_flapping: bool) -> Group:
     )
 
 
+@dataclass
+class _OpenGroup:
+    """Mutable state of a service's current group while gap grouping."""
+
+    events: list[UniqueAlert]
+    open_keys: set[tuple[str, str, str]]
+    last_seen: datetime
+
+
 def _gap_groups(events: list[UniqueAlert]) -> list[list[UniqueAlert]]:
     """REQ-03 rules 1-3 over time-ordered events: split per service, then by gap.
 
@@ -87,26 +96,25 @@ def _gap_groups(events: list[UniqueAlert]) -> list[list[UniqueAlert]]:
     group.
     """
     finished: list[list[UniqueAlert]] = []
-    # service -> (events, open keys, last_seen) of the current group
-    current: dict[str, tuple[list[UniqueAlert], set[tuple[str, str, str]], datetime]] = {}
+    current: dict[str, _OpenGroup] = {}  # service -> its current group
     for event in events:
         alert = event.alert
         state = current.get(alert.service)
-        within_gap = state is not None and alert.timestamp - state[2] <= GROUP_GAP
+        within_gap = state is not None and alert.timestamp - state.last_seen <= GROUP_GAP
         if alert.is_open:
             if state is not None and within_gap:
-                state[0].append(event)
-                state[1].add(alert.key)
-                current[alert.service] = (state[0], state[1], alert.timestamp)
+                state.events.append(event)
+                state.open_keys.add(alert.key)
+                state.last_seen = alert.timestamp
             else:
                 if state is not None:
-                    finished.append(state[0])
-                current[alert.service] = ([event], {alert.key}, alert.timestamp)
-        elif state is not None and within_gap and alert.key in state[1]:
-            state[0].append(event)
-            current[alert.service] = (state[0], state[1], alert.timestamp)
+                    finished.append(state.events)
+                current[alert.service] = _OpenGroup([event], {alert.key}, alert.timestamp)
+        elif state is not None and within_gap and alert.key in state.open_keys:
+            state.events.append(event)
+            state.last_seen = alert.timestamp
         # else: orphan `ok`, discarded
-    finished.extend(state[0] for state in current.values())
+    finished.extend(state.events for state in current.values())
     return finished
 
 
