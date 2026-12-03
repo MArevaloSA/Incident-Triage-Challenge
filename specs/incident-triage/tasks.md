@@ -136,7 +136,7 @@
   - `service.py` re-exports `resolve_alerts_path`, so api and cli need no other package module.
 - Depends on: T-06
 - Reviewers: reviewer, security-reviewer
-- Status: in-review
+- Status: done
 
 ### T-08 API (FastAPI) and CLI (argparse) on the service facade
 - Covers: REQ-05, REQ-01
@@ -159,7 +159,7 @@
   - A test parses `api.py` and `cli.py` with `ast` and asserts the only `incident_triage` modules imported are `service` (and `api` in `cli`). api.py and cli.py contain no grouping, severity, filter or sort logic.
 - Depends on: T-07
 - Reviewers: reviewer, security-reviewer
-- Status: todo
+- Status: in-progress
 
 ### T-09 Synthetic dataset generator, committed data/alerts.jsonl, smoke test
 - Covers: REQ-09
