@@ -144,6 +144,9 @@ def test_mixed_file_gives_one_alert_and_four_rejected(tmp_path):
         "2026-13-30T10:00:00Z",  # month 13
         "2026-11-31T10:00:00Z",  # day out of range for month
         "2026-11-30T25:00:00Z",  # hour 25
+        "2026-01-01T24:00:00Z",  # hour 24 (fromisoformat would roll to next day)
+        "2026-11-30T24:00:00+02:00",  # hour 24 with offset
+        "2026-11-30T10:00:00+02:00:00",  # extra offset seconds (fullmatch, not match)
         "2026-11-30T10:60:00Z",  # minute 60
         "2026-11-30T10:00:60Z",  # second 60
         "2026-11-30T10:00:00+24:00",  # offset out of range
@@ -279,6 +282,34 @@ def test_deeply_nested_json_is_counted_not_raised(tmp_path):
     result = load_alerts(write(tmp_path, [deep, line()]))
     assert len(result.alerts) == 1
     assert result.rejected == 1
+
+
+@pytest.mark.parametrize("field", ["message", "service", "host", "check"])
+def test_lone_surrogate_escape_is_counted_not_raised(tmp_path, field):
+    # json.dumps escapes the lone surrogate as the JSON text \ud800.
+    bad = line(**{field: "x\ud800y"})
+    assert "\\ud800" in bad
+    result = load_alerts(write(tmp_path, [bad, line()]))
+    assert len(result.alerts) == 1
+    assert result.rejected == 1
+
+
+def test_literal_lone_surrogate_escape_in_message_is_rejected(tmp_path):
+    raw = (
+        '{"timestamp":"2026-11-30T10:00:00Z","service":"web","host":"web-1",'
+        '"check":"cpu","severity":"critical","message":"\\ud800"}'
+    )
+    result = load_alerts(write(tmp_path, [raw]))
+    assert result.alerts == []
+    assert result.rejected == 1
+
+
+def test_valid_surrogate_pair_escape_is_accepted(tmp_path):
+    raw = line(message="ok \U0001f600")  # json.dumps writes 😀
+    result = load_alerts(write(tmp_path, [raw]))
+    assert result.rejected == 0
+    assert result.alerts[0].message == "ok \U0001f600"
+    result.alerts[0].message.encode("utf-8")
 
 
 def test_invalid_utf8_line_is_counted_not_raised(tmp_path):

@@ -20,9 +20,11 @@ SEVERITIES = frozenset({"critical", "error", "warning", "info", "ok"})
 
 # Second precision, `T` separator, then `Z` or a signed `HH:MM` offset.
 # ASCII digits only; matched with re.fullmatch (no `$` anchor, which would
-# accept a trailing newline).
+# accept a trailing newline). Hour is 00-23: fromisoformat would turn hour 24
+# into the next day.
 _TIMESTAMP_RE = re.compile(
-    r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})"
+    r"[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-9]{2}:[0-9]{2}"
+    r"(Z|[+-][0-9]{2}:[0-9]{2})"
 )
 
 _REQUIRED_FIELDS = ("timestamp", "service", "host", "check", "severity", "message")
@@ -92,6 +94,12 @@ def _parse_line(text: str) -> Alert | None:
         return None
     for name in _REQUIRED_FIELDS:
         if not isinstance(data.get(name), str):
+            return None
+        # A JSON escape such as \ud800 decodes to a lone surrogate, which cannot
+        # be encoded to UTF-8 later (output would raise), so treat it as invalid.
+        try:
+            data[name].encode("utf-8")
+        except UnicodeEncodeError:
             return None
     for name in _NON_EMPTY_FIELDS:
         if data[name] == "":
