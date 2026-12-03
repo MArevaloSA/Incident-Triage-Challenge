@@ -38,7 +38,7 @@
   - The module imports only stdlib and reads no env vars directly (env passed in).
 - Depends on: T-01
 - Reviewers: reviewer, security-reviewer
-- Status: in-review
+- Status: done
 
 ### T-03 Grouping: exact dedup, per-service gap grouping, ok handling, status, ids
 - Covers: REQ-02, REQ-03
@@ -60,7 +60,7 @@
   - Flapping integration is a call point that T-05 fills in. Until then it returns no flapping sessions and all events go through normal grouping.
 - Depends on: T-02
 - Reviewers: reviewer
-- Status: todo
+- Status: in-review
 
 ### T-04 Severity rule table and reason
 - Covers: REQ-04
