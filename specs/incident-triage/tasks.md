@@ -98,7 +98,7 @@
   - All earlier tests still pass (`pytest`).
 - Depends on: T-04
 - Reviewers: reviewer
-- Status: in-review
+- Status: done
 
 ### T-06 Summary: exact template, LLM mode with stubbed client, lazy cache
 - Covers: REQ-06
@@ -120,7 +120,7 @@
   - `summary.py` contains no JSON serializer and imports no `service`/`api`/`cli`.
 - Depends on: T-05
 - Reviewers: reviewer, security-reviewer
-- Status: todo
+- Status: in-review
 
 ### T-07 Service facade: build, sort, filter, find, serializer, summary wiring
 - Covers: REQ-02, REQ-05, REQ-06
