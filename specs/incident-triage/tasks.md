@@ -159,7 +159,7 @@
   - A test parses `api.py` and `cli.py` with `ast` and asserts the only `incident_triage` modules imported are `service` (and `api` in `cli`). api.py and cli.py contain no grouping, severity, filter or sort logic.
 - Depends on: T-07
 - Reviewers: reviewer, security-reviewer
-- Status: in-progress
+- Status: in-review
 
 ### T-09 Synthetic dataset generator, committed data/alerts.jsonl, smoke test
 - Covers: REQ-09
