@@ -14,6 +14,7 @@ import argparse
 import json
 import os
 import re
+import stat
 import sys
 from collections.abc import Sequence
 from typing import Any
@@ -104,6 +105,11 @@ def _load(args: argparse.Namespace) -> service.TriageService | None:
     """
     path = service.resolve_alerts_path(args.file, os.environ)
     try:
+        # Only regular files: a FIFO would block the open and /dev/zero would
+        # never end. stat follows symlinks, so a link to a regular file is fine.
+        if not stat.S_ISREG(os.stat(path).st_mode):
+            _error(f"cannot read alerts file: {_safe(path)} (not a regular file)")
+            return None
         svc = service.load_service(path, os.environ)
     except FileNotFoundError:
         _error(f"alerts file not found: {_safe(path)}")

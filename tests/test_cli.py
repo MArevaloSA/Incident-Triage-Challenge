@@ -411,6 +411,47 @@ def test_a_path_with_control_characters_cannot_inject_into_the_error_line(
     assert err.startswith("alerts file not found: ")
 
 
+@pytest.fixture
+def load_must_not_run(monkeypatch):
+    """Fail fast (instead of blocking on a FIFO) if a non-regular file is opened."""
+
+    def fail(path, env):
+        raise AssertionError(f"load_service must not be called for {path}")
+
+    monkeypatch.setattr(service, "load_service", fail)
+
+
+@pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="needs os.mkfifo")
+@pytest.mark.parametrize("argv", [["list"], ["show", "INC-0001"], ["serve"]])
+def test_a_fifo_is_rejected_with_one_stderr_line_before_reading(
+    capsys, tmp_path, uvicorn_calls, load_must_not_run, argv
+):
+    fifo = tmp_path / "alerts.fifo"
+    os.mkfifo(fifo)
+    code, out, err = run(capsys, *argv, "--file", str(fifo))
+    check_one_line_error(code, out, err, fifo)
+    assert code == 2
+    assert "not a regular file" in err
+    assert uvicorn_calls == []
+
+
+@pytest.mark.skipif(not os.path.exists("/dev/zero"), reason="needs /dev/zero")
+def test_a_character_device_is_rejected_with_one_stderr_line(
+    capsys, load_must_not_run
+):
+    code, out, err = run(capsys, "list", "--file", "/dev/zero")
+    check_one_line_error(code, out, err, "/dev/zero")
+    assert code == 2
+
+
+def test_a_symlink_to_a_regular_file_is_accepted(capsys, tmp_path, alerts_file):
+    link = tmp_path / "link.jsonl"
+    link.symlink_to(alerts_file)
+    code, out, _ = run(capsys, "list", "--json", "--file", str(link))
+    assert code == 0
+    assert len(json.loads(out)) == len(FIXTURE_LIST_ORDER)
+
+
 # --- file resolution --------------------------------------------------------------
 
 
