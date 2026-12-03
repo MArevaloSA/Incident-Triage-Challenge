@@ -19,7 +19,7 @@
   - After the user runs the setup command from AGENTS.md (the developer asks via QUESTION -> leader, because the hook blocks pip install), `python -c "import incident_triage"` exits 0, and `pytest` exits 0 with a trivial `tests/test_smoke_import.py`.
 - Depends on: none
 - Reviewers: reviewer, security-reviewer
-- Status: in-review
+- Status: done
 
 ### T-02 Ingest: load, validate, parse to UTC, sort, shared models and helpers
 - Covers: REQ-01
