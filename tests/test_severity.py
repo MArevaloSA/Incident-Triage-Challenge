@@ -440,6 +440,8 @@ def test_ok_events_do_not_count_toward_alert_hosts_in_a_real_group():
     assert incident.severity_reason == "low: warning alerts on 1 host of web (web-1)"
 
 
+# Defensive case only: grouping and flapping never produce a group made of
+# `ok` events alone (orphan `ok` events are discarded).
 def test_a_group_with_only_ok_events_is_low_info_with_no_hosts():
     group = handmade_group([(alert("10:00", host="web-1", severity="ok"), 1)])
     incident = score(group)
