@@ -56,14 +56,13 @@ def test_group_is_frozen():
         group.status = "resolved"  # type: ignore[misc]
 
 
-def test_every_group_built_in_this_task_is_not_flapping():
+def test_groups_without_a_flapping_session_are_not_flapping():
+    # Two cycles only (below FLAP_MIN_CYCLES), so nothing is flapping.
     alerts = [
         alert("10:00", "web", "web-1", "cpu", "warning"),
         alert("10:05", "web", "web-1", "cpu", "ok"),
         alert("10:10", "web", "web-1", "cpu", "warning"),
         alert("10:15", "web", "web-1", "cpu", "ok"),
-        alert("10:20", "web", "web-1", "cpu", "warning"),
-        alert("10:25", "web", "web-1", "cpu", "ok"),
         alert("10:00", "db", "db-1", "lag", "error"),
     ]
     groups = build_groups(alerts)
@@ -454,14 +453,7 @@ def test_req03_group_fields_are_derived_from_all_events():
     assert group.id == "INC-0001"
 
 
-# --- flapping call point (stub until T-05) -----------------------------------
-
-
-def test_flapping_stub_returns_no_sessions_and_all_alerts_remaining():
-    unique = [UniqueAlert(alert(), 1), UniqueAlert(alert(host="web-2"), 2)]
-    sessions, remaining = flapping.split_flapping(unique)
-    assert sessions == []
-    assert remaining == unique
+# --- flapping call point (spy/fake sessions; real logic in test_flapping.py) --
 
 
 def test_grouping_calls_split_flapping_with_the_deduplicated_alerts(monkeypatch):
