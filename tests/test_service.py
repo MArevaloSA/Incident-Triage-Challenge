@@ -251,6 +251,15 @@ def test_sort_incidents_id_breaks_ties_ascending():
     assert [i.id for i in sort_incidents([low, high])] == ["INC-0001", "INC-0002"]
 
 
+def test_sort_incidents_first_seen_beats_id_within_the_same_severity():
+    base = build_incidents([alert("10:00", "web", "web-1", "cpu", "error")])[0]
+    # the higher id has the earlier first_seen, so id order and time order differ
+    later = dataclasses.replace(base, id="INC-0001", first_seen=ts("10:05"))
+    earlier = dataclasses.replace(base, id="INC-0002", first_seen=ts("10:00"))
+    assert [i.id for i in sort_incidents([later, earlier])] == ["INC-0002", "INC-0001"]
+    assert [i.id for i in sort_incidents([earlier, later])] == ["INC-0002", "INC-0001"]
+
+
 def test_sort_incidents_does_not_mutate_input():
     incidents = mixed_incidents()
     before = list(incidents)
