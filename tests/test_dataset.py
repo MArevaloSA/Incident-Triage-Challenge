@@ -366,6 +366,22 @@ def test_checker_flapping_needs_three_cycles_within_sixty_minutes():
     assert not flapping_keys(broken)
 
 
+def test_checker_flapping_uses_timestamp_order_not_file_order():
+    in_time_order = [
+        make_row("10:00:00", severity="warning"),
+        make_row("10:05:00", severity="ok"),
+        make_row("10:10:00", severity="warning"),
+        make_row("10:15:00", severity="ok"),
+        make_row("10:20:00", severity="warning"),
+        make_row("10:25:00", severity="ok"),
+    ]
+    # Read in file order this is ok, warning, ok, warning, ok, warning: only 2
+    # cycles, so a checker that ignored timestamps would miss the flapping key.
+    shuffled = [in_time_order[i] for i in (1, 0, 3, 2, 5, 4)]
+    assert flapping_keys(shuffled) == flapping_keys(in_time_order)
+    assert flapping_keys(shuffled)
+
+
 def test_checker_burst_needs_three_hosts_critical_one_service_within_five_minutes():
     def crit(hhmmss, host, service="web", severity="critical"):
         return make_row(hhmmss, service=service, host=host, severity=severity)
