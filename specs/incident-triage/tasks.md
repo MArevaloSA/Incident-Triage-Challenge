@@ -175,7 +175,7 @@
   - The grouping, severity and flapping test modules do not read `data/alerts.jsonl`.
 - Depends on: T-08
 - Reviewers: reviewer
-- Status: in-review
+- Status: done
 
 ### T-10 README and project docs
 - Covers: REQ-07
@@ -194,7 +194,7 @@
   - Optional: a test asserts that the README constants match the code constants.
 - Depends on: T-08, T-09
 - Reviewers: reviewer
-- Status: todo
+- Status: in-review
 
 
 ### Status
