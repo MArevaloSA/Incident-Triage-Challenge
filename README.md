@@ -44,7 +44,7 @@ One JSON object per line, UTF-8:
 
 | field | rules |
 |---|---|
-| `timestamp` | ISO-8601, second precision, `Z` or a `+HH:MM` offset (converted to UTC). No timezone means invalid |
+| `timestamp` | ISO-8601, second precision, `Z`, a `+HH:MM` or a `-HH:MM` offset (converted to UTC). No timezone means invalid |
 | `service`, `host`, `check` | non-empty strings |
 | `severity` | exactly one of `critical`, `error`, `warning`, `info`, `ok` (lowercase) |
 | `message` | string, may be empty |
@@ -143,7 +143,7 @@ Each incident has a `summary` of at most 400 characters and no newlines, generat
 Empty values count as unset. Notes:
 
 - `INCIDENT_TRIAGE_SUMMARY` matches only the lowercase value `template`. Any other value, such as `Template`, leaves LLM mode on when a key is set.
-- With a key set, the first request that needs a summary calls the API once per incident. With a failing or slow API each incident can cost up to the 10 s timeout, so `GET /incidents` on the bundled dataset (56 incidents) can take minutes. A failed call is not remembered; the next request for that incident tries again. Set `INCIDENT_TRIAGE_SUMMARY=template` to stay fast.
+- With a key set, the first request that needs a summary calls the API once per incident. With a failing or slow API each incident can cost up to the 10 s timeout, so `GET /incidents` on the bundled dataset (56 incidents) can take minutes the first time, and that cost is paid once per incident for the life of the process. A failed call gives that incident the template summary, which is cached like any other summary until the process restarts, so the API is not called again for it (restart the process to retry). Set `INCIDENT_TRIAGE_SUMMARY=template` to stay fast.
 - One lock serializes summary generation in the service, so LLM summaries are produced one at a time (this also keeps it to one API call per incident under concurrent requests).
 
 ## API

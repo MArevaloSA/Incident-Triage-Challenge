@@ -179,6 +179,14 @@ def test_summary_section_states_the_summary_constants():
     assert f"`{summary.DEFAULT_MODEL}`" in text
 
 
+def test_readme_does_not_claim_a_failed_summary_call_is_retried():
+    # Summarizer caches the template fallback per incident id (REQ-06).
+    text = readme_text().lower()
+    assert "not remembered" not in text
+    assert "tries again" not in text
+    assert "until the process restarts" in section("Environment variables").lower()
+
+
 def test_summary_section_shows_fixture_a_template_exactly():
     expected = (
         "[SEV1] web: 3 alerts on 3 hosts (http_5xx_rate) from 10:00 to 10:04 UTC. "
