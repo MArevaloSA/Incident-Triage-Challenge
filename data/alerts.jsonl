@@ -1,0 +1,274 @@
+{"check":"index_lag","host":"search-02","message":"index_lag back to normal","service":"search","severity":"ok","timestamp":"2026-11-30T08:03:12Z"}
+{"check":"http_5xx_rate","host":"payments-03","message":"HTTP 5xx rate at 68% over the last 5 minutes","service":"payments","severity":"warning","timestamp":"2026-11-30T08:07:43Z"}
+{"check":"disk_usage","host":"search-02","message":"Disk usage at 86% on /var","service":"search","severity":"info","timestamp":"2026-11-30T08:10:40Z"}
+{"check":"heap_usage","host":"search-03","message":"JVM heap usage at 87%","service":"search","severity":"warning","timestamp":"2026-11-30T08:14:43Z"}
+{"check":"replication_lag","host":"db-03","message":"Replication lag at 86 s","service":"db","severity":"info","timestamp":"2026-11-30T08:15:45Z"}
+{"check":"queue_depth","host":"queue-01","message":"Queue depth at 8500 messages","service":"queue","severity":"info","timestamp":"2026-11-30T08:20:02Z"}
+{"check":"queue_depth","host":"payments-04","message":"Queue depth at 9700 messages","service":"payments","severity":"critical","timestamp":"2026-11-30T08:21:58Z"}
+{"check":"latency_p99","host":"web-02","message":"p99 latency at 680 ms","service":"web","severity":"warning","timestamp":"2026-11-30T08:21:59Z"}
+{"check":"heap_usage","host":"search-03","message":"heap_usage back to normal","service":"search","severity":"ok","timestamp":"2026-11-30T08:23:12Z"}
+{"check":"replication_lag","host":"db-03","message":"replication_lag back to normal","service":"db","severity":"ok","timestamp":"2026-11-30T08:23:27Z"}
+{"check":"latency_p99","host":"web-02","message":"latency_p99 back to normal","service":"web","severity":"ok","timestamp":"2026-11-30T08:27:01Z"}
+{"check":"consumer_lag","host":"queue-03","message":"Consumer lag at 7800 messages","service":"queue","severity":"warning","timestamp":"2026-11-30T08:37:22Z"}
+{"check":"cpu_usage","host":"web-02","message":"CPU usage at 89%","service":"web","severity":"warning","timestamp":"2026-11-30T08:38:59Z"}
+{"check":"cpu_usage","host":"web-02","message":"CPU usage at 89%","service":"web","severity":"warning","timestamp":"2026-11-30T08:38:59Z"}
+{"check":"latency_p99","host":"web-02","message":"p99 latency at 670 ms","service":"web","severity":"warning","timestamp":"2026-11-30T08:40:27Z"}
+{"check":"latency_p99","host":"web-02","message":"p99 latency at 670 ms","service":"web","severity":"warning","timestamp":"2026-11-30T08:40:27Z"}
+{"check":"latency_p99","host":"api-01","message":"p99 latency at 860 ms","service":"api","severity":"warning","timestamp":"2026-11-30T08:45:20Z"}
+{"check":"http_5xx_rate","host":"api-01","message":"HTTP 5xx rate at 61% over the last 5 minutes","service":"api","severity":"error","timestamp":"2026-11-30T08:48:20Z"}
+{"check":"cpu_usage","host":"api-02","message":"CPU usage at 71%","service":"api","severity":"warning","timestamp":"2026-11-30T08:50:20Z"}
+{"check":"latency_p99","host":"payments-03","message":"p99 latency at 850 ms","service":"payments","severity":"critical","timestamp":"2026-11-30T08:57:07Z"}
+{"check":"latency_p99","host":"api-01","message":"latency_p99 back to normal","service":"api","severity":"ok","timestamp":"2026-11-30T08:58:20Z"}
+{"check":"http_5xx_rate","host":"api-01","message":"http_5xx_rate back to normal","service":"api","severity":"ok","timestamp":"2026-11-30T08:59:20Z"}
+{"check":"cpu_usage","host":"api-02","message":"cpu_usage back to normal","service":"api","severity":"ok","timestamp":"2026-11-30T09:00:20Z"}
+{"check":"http_5xx_rate","host":"payments-03","message":"HTTP 5xx rate at 85% over the last 5 minutes","service":"payments","severity":"warning","timestamp":"2026-11-30T09:02:33Z"}
+{"check":"http_5xx_rate","host":"payments-03","message":"HTTP 5xx rate at 85% over the last 5 minutes","service":"payments","severity":"warning","timestamp":"2026-11-30T09:02:33Z"}
+{"check":"http_5xx_rate","host":"payments-03","message":"HTTP 5xx rate at 85% over the last 5 minutes","service":"payments","severity":"warning","timestamp":"2026-11-30T09:02:33Z"}
+{"check":"latency_p99","host":"auth-03","message":"p99 latency at 780 ms","service":"auth","severity":"error","timestamp":"2026-11-30T09:08:03Z"}
+{"check":"disk_usage","host":"db-02","message":"Disk usage at 96% on /var","service":"db","severity":"error","timestamp":"2026-11-30T09:09:30Z"}
+{"check":"consumer_lag","host":"queue-01","message":"Consumer lag at 7300 messages","service":"queue","severity":"info","timestamp":"2026-11-30T09:14:06Z"}
+{"check":"http_5xx_rate","host":"payments-01","message":"HTTP 5xx rate at 67% over the last 5 minutes","service":"payments","severity":"critical","timestamp":"2026-11-30T09:15:10Z"}
+{"check":"http_5xx_rate","host":"payments-01","message":"HTTP 5xx rate at 67% over the last 5 minutes","service":"payments","severity":"critical","timestamp":"2026-11-30T09:15:10Z"}
+{"check":"http_5xx_rate","host":"payments-01","message":"HTTP 5xx rate at 67% over the last 5 minutes","service":"payments","severity":"critical","timestamp":"2026-11-30T09:15:10Z"}
+{"check":"http_5xx_rate","host":"payments-01","message":"HTTP 5xx rate at 67% over the last 5 minutes","service":"payments","severity":"critical","timestamp":"2026-11-30T09:15:10Z"}
+{"check":"http_5xx_rate","host":"payments-02","message":"HTTP 5xx rate at 61% over the last 5 minutes","service":"payments","severity":"critical","timestamp":"2026-11-30T09:16:20Z"}
+{"check":"disk_usage","host":"db-02","message":"disk_usage back to normal","service":"db","severity":"ok","timestamp":"2026-11-30T09:17:45Z"}
+{"check":"http_5xx_rate","host":"payments-03","message":"HTTP 5xx rate at 77% over the last 5 minutes","service":"payments","severity":"critical","timestamp":"2026-11-30T09:18:20Z"}
+{"check":"latency_p99","host":"payments-01","message":"p99 latency at 750 ms","service":"payments","severity":"error","timestamp":"2026-11-30T09:19:10Z"}
+{"check":"http_5xx_rate","host":"payments-01","message":"http_5xx_rate back to normal","service":"payments","severity":"ok","timestamp":"2026-11-30T09:25:10Z"}
+{"check":"http_5xx_rate","host":"payments-02","message":"http_5xx_rate back to normal","service":"payments","severity":"ok","timestamp":"2026-11-30T09:27:10Z"}
+{"check":"http_5xx_rate","host":"payments-03","message":"http_5xx_rate back to normal","service":"payments","severity":"ok","timestamp":"2026-11-30T09:29:10Z"}
+{"check":"latency_p99","host":"payments-01","message":"latency_p99 back to normal","service":"payments","severity":"ok","timestamp":"2026-11-30T09:30:10Z"}
+{"check":"disk_usage","host":"queue-01","message":"Disk usage at 68% on /var","service":"queue","severity":"warning","timestamp":"2026-11-30T09:36:03Z"}
+{"check":"login_failures","host":"auth-01","message":"Login failures at 87 per minute","service":"auth","severity":"warning","timestamp":"2026-11-30T09:37:31Z"}
+{"check":"login_failures","host":"auth-01","message":"Login failures at 87 per minute","service":"auth","severity":"warning","timestamp":"2026-11-30T09:37:31Z"}
+{"check":"login_failures","host":"auth-01","message":"Login failures at 87 per minute","service":"auth","severity":"warning","timestamp":"2026-11-30T09:37:31Z"}
+{"check":"disk_usage","host":"web-03","message":"Disk usage at 91% on /var","service":"web","severity":"warning","timestamp":"2026-11-30T09:40:41Z"}
+{"check":"disk_usage","host":"queue-01","message":"disk_usage back to normal","service":"queue","severity":"ok","timestamp":"2026-11-30T09:42:56Z"}
+{"check":"cpu_usage","host":"api-03","message":"CPU usage at 76%","service":"api","severity":"warning","timestamp":"2026-11-30T09:45:28Z"}
+{"check":"disk_usage","host":"web-03","message":"disk_usage back to normal","service":"web","severity":"ok","timestamp":"2026-11-30T09:47:06Z"}
+{"check":"cpu_usage","host":"api-03","message":"CPU usage at 67%","service":"api","severity":"error","timestamp":"2026-11-30T09:47:35Z"}
+{"check":"heap_usage","host":"search-01","message":"JVM heap usage at 69%","service":"search","severity":"warning","timestamp":"2026-11-30T09:48:02Z"}
+{"check":"http_5xx_rate","host":"api-02","message":"HTTP 5xx rate at 62% over the last 5 minutes","service":"api","severity":"info","timestamp":"2026-11-30T09:48:18Z"}
+{"check":"replication_lag","host":"db-02","message":"Replication lag at 81 s","service":"db","severity":"warning","timestamp":"2026-11-30T09:50:30Z"}
+{"check":"replication_lag","host":"db-02","message":"replication_lag back to normal","service":"db","severity":"ok","timestamp":"2026-11-30T09:53:00Z"}
+{"check":"heap_usage","host":"search-01","message":"heap_usage back to normal","service":"search","severity":"ok","timestamp":"2026-11-30T09:53:18Z"}
+{"check":"replication_lag","host":"db-02","message":"Replication lag at 86 s","service":"db","severity":"warning","timestamp":"2026-11-30T09:55:30Z"}
+{"check":"http_5xx_rate","host":"api-02","message":"http_5xx_rate back to normal","service":"api","severity":"ok","timestamp":"2026-11-30T09:56:07Z"}
+{"check":"replication_lag","host":"db-02","message":"replication_lag back to normal","service":"db","severity":"ok","timestamp":"2026-11-30T09:58:00Z"}
+{"check":"queue_depth","host":"queue-01","message":"Queue depth at 8400 messages","service":"queue","severity":"error","timestamp":"2026-11-30T10:00:26Z"}
+{"check":"replication_lag","host":"db-02","message":"Replication lag at 75 s","service":"db","severity":"warning","timestamp":"2026-11-30T10:00:30Z"}
+{"check":"consumer_lag","host":"queue-01","message":"Consumer lag at 9000 messages","service":"queue","severity":"error","timestamp":"2026-11-30T10:00:40Z"}
+{"check":"consumer_lag","host":"queue-02","message":"Consumer lag at 7400 messages","service":"queue","severity":"error","timestamp":"2026-11-30T10:02:15Z"}
+{"check":"replication_lag","host":"db-02","message":"replication_lag back to normal","service":"db","severity":"ok","timestamp":"2026-11-30T10:03:00Z"}
+{"check":"consumer_lag","host":"queue-03","message":"Consumer lag at 7200 messages","service":"queue","severity":"error","timestamp":"2026-11-30T10:03:50Z"}
+{"check":"queue_depth","host":"queue-03","message":"queue_depth back to normal","service":"queue","severity":"ok","timestamp":"2026-11-30T10:04:40Z"}
+{"check":"replication_lag","host":"db-02","message":"Replication lag at 77 s","service":"db","severity":"warning","timestamp":"2026-11-30T10:05:30Z"}
+{"check":"disk_usage","host":"search-03","message":"Disk usage at 86% on /var","service":"search","severity":"warning","timestamp":"2026-11-30T10:06:17Z"}
+{"check":"replication_lag","host":"db-02","message":"replication_lag back to normal","service":"db","severity":"ok","timestamp":"2026-11-30T10:08:00Z"}
+{"check":"disk_usage","host":"queue-03","message":"Disk usage at 65% on /var","service":"queue","severity":"critical","timestamp":"2026-11-30T10:11:14Z"}
+{"check":"disk_usage","host":"search-03","message":"disk_usage back to normal","service":"search","severity":"ok","timestamp":"2026-11-30T10:12:49Z"}
+{"check":"connections","host":"db-03","message":"Connection pool at 64% of max","service":"db","severity":"warning","timestamp":"2026-11-30T10:21:33Z"}
+{"check":"latency_p99","host":"api-02","message":"p99 latency at 600 ms","service":"api","severity":"warning","timestamp":"2026-11-30T10:24:31Z"}
+{"check":"replication_lag","host":"db-03","message":"Replication lag at 88 s","service":"db","severity":"error","timestamp":"2026-11-30T10:24:43Z"}
+{"check":"login_failures","host":"auth-02","message":"Login failures at 61 per minute","service":"auth","severity":"critical","timestamp":"2026-11-30T10:26:34Z"}
+{"check":"latency_p99","host":"api-02","message":"latency_p99 back to normal","service":"api","severity":"ok","timestamp":"2026-11-30T10:28:51Z"}
+{"check":"cpu_usage","host":"web-05","message":"CPU usage at 95%","service":"web","severity":"warning","timestamp":"2026-11-30T10:30:01Z"}
+{"check":"http_5xx_rate","host":"web-01","message":"HTTP 5xx rate at 74% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:30:05Z"}
+{"check":"http_5xx_rate","host":"web-01","message":"HTTP 5xx rate at 74% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:30:13Z"}
+{"check":"http_5xx_rate","host":"web-05","message":"HTTP 5xx rate at 62% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:30:27Z"}
+{"check":"cpu_usage","host":"web-06","message":"CPU usage at 94%","service":"web","severity":"error","timestamp":"2026-11-30T10:30:57Z"}
+{"check":"http_5xx_rate","host":"web-02","message":"HTTP 5xx rate at 68% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:31:05Z"}
+{"check":"cpu_usage","host":"web-04","message":"CPU usage at 77%","service":"web","severity":"error","timestamp":"2026-11-30T10:31:21Z"}
+{"check":"latency_p99","host":"web-02","message":"p99 latency at 970 ms","service":"web","severity":"warning","timestamp":"2026-11-30T10:31:28Z"}
+{"check":"http_5xx_rate","host":"web-06","message":"HTTP 5xx rate at 94% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:31:41Z"}
+{"check":"latency_p99","host":"web-01","message":"p99 latency at 700 ms","service":"web","severity":"error","timestamp":"2026-11-30T10:31:48Z"}
+{"check":"http_5xx_rate","host":"web-03","message":"HTTP 5xx rate at 66% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:32:05Z"}
+{"check":"http_5xx_rate","host":"web-01","message":"HTTP 5xx rate at 66% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:32:24Z"}
+{"check":"http_5xx_rate","host":"web-06","message":"HTTP 5xx rate at 94% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:32:29Z"}
+{"check":"latency_p99","host":"web-03","message":"p99 latency at 760 ms","service":"web","severity":"error","timestamp":"2026-11-30T10:32:38Z"}
+{"check":"login_failures","host":"auth-03","message":"Login failures at 95 per minute","service":"auth","severity":"warning","timestamp":"2026-11-30T10:32:43Z"}
+{"check":"http_5xx_rate","host":"web-02","message":"HTTP 5xx rate at 81% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:32:48Z"}
+{"check":"http_5xx_rate","host":"web-04","message":"HTTP 5xx rate at 95% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:33:05Z"}
+{"check":"http_5xx_rate","host":"web-06","message":"HTTP 5xx rate at 78% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:33:14Z"}
+{"check":"latency_p99","host":"web-06","message":"p99 latency at 830 ms","service":"web","severity":"error","timestamp":"2026-11-30T10:33:39Z"}
+{"check":"cpu_usage","host":"web-02","message":"CPU usage at 64%","service":"web","severity":"warning","timestamp":"2026-11-30T10:33:45Z"}
+{"check":"http_5xx_rate","host":"web-03","message":"HTTP 5xx rate at 73% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:34:22Z"}
+{"check":"latency_p99","host":"web-03","message":"p99 latency at 830 ms","service":"web","severity":"warning","timestamp":"2026-11-30T10:34:29Z"}
+{"check":"cpu_usage","host":"api-02","message":"CPU usage at 79%","service":"api","severity":"warning","timestamp":"2026-11-30T10:34:33Z"}
+{"check":"cpu_usage","host":"web-03","message":"CPU usage at 64%","service":"web","severity":"error","timestamp":"2026-11-30T10:34:44Z"}
+{"check":"http_5xx_rate","host":"web-02","message":"HTTP 5xx rate at 66% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:34:55Z"}
+{"check":"login_failures","host":"auth-01","message":"Login failures at 75 per minute","service":"auth","severity":"warning","timestamp":"2026-11-30T10:34:59Z"}
+{"check":"cpu_usage","host":"web-06","message":"CPU usage at 94%","service":"web","severity":"warning","timestamp":"2026-11-30T10:35:10Z"}
+{"check":"cpu_usage","host":"web-02","message":"CPU usage at 89%","service":"web","severity":"error","timestamp":"2026-11-30T10:35:10Z"}
+{"check":"http_5xx_rate","host":"web-06","message":"HTTP 5xx rate at 63% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:35:20Z"}
+{"check":"latency_p99","host":"web-03","message":"p99 latency at 950 ms","service":"web","severity":"warning","timestamp":"2026-11-30T10:35:59Z"}
+{"check":"connections","host":"db-02","message":"Connection pool at 69% of max","service":"db","severity":"info","timestamp":"2026-11-30T10:36:02Z"}
+{"check":"latency_p99","host":"web-03","message":"p99 latency at 730 ms","service":"web","severity":"warning","timestamp":"2026-11-30T10:36:04Z"}
+{"check":"cpu_usage","host":"web-06","message":"CPU usage at 73%","service":"web","severity":"warning","timestamp":"2026-11-30T10:36:20Z"}
+{"check":"cpu_usage","host":"web-04","message":"CPU usage at 89%","service":"web","severity":"error","timestamp":"2026-11-30T10:36:25Z"}
+{"check":"login_failures","host":"auth-03","message":"login_failures back to normal","service":"auth","severity":"ok","timestamp":"2026-11-30T10:36:26Z"}
+{"check":"login_failures","host":"auth-03","message":"Login failures at 91 per minute","service":"auth","severity":"error","timestamp":"2026-11-30T10:36:27Z"}
+{"check":"http_5xx_rate","host":"web-01","message":"HTTP 5xx rate at 80% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:36:51Z"}
+{"check":"http_5xx_rate","host":"web-03","message":"HTTP 5xx rate at 75% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:37:08Z"}
+{"check":"latency_p99","host":"web-03","message":"p99 latency at 680 ms","service":"web","severity":"warning","timestamp":"2026-11-30T10:37:14Z"}
+{"check":"latency_p99","host":"auth-03","message":"p99 latency at 970 ms","service":"auth","severity":"warning","timestamp":"2026-11-30T10:37:20Z"}
+{"check":"cpu_usage","host":"web-05","message":"CPU usage at 97%","service":"web","severity":"error","timestamp":"2026-11-30T10:37:27Z"}
+{"check":"cpu_usage","host":"web-05","message":"CPU usage at 76%","service":"web","severity":"error","timestamp":"2026-11-30T10:37:34Z"}
+{"check":"cpu_usage","host":"web-04","message":"CPU usage at 63%","service":"web","severity":"warning","timestamp":"2026-11-30T10:38:05Z"}
+{"check":"login_failures","host":"auth-01","message":"login_failures back to normal","service":"auth","severity":"ok","timestamp":"2026-11-30T10:38:22Z"}
+{"check":"cpu_usage","host":"web-04","message":"CPU usage at 64%","service":"web","severity":"error","timestamp":"2026-11-30T10:38:38Z"}
+{"check":"latency_p99","host":"web-04","message":"p99 latency at 890 ms","service":"web","severity":"warning","timestamp":"2026-11-30T10:38:38Z"}
+{"check":"http_5xx_rate","host":"web-02","message":"HTTP 5xx rate at 70% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:38:40Z"}
+{"check":"cpu_usage","host":"web-06","message":"CPU usage at 94%","service":"web","severity":"error","timestamp":"2026-11-30T10:39:07Z"}
+{"check":"latency_p99","host":"web-04","message":"p99 latency at 890 ms","service":"web","severity":"error","timestamp":"2026-11-30T10:39:10Z"}
+{"check":"latency_p99","host":"web-06","message":"p99 latency at 670 ms","service":"web","severity":"error","timestamp":"2026-11-30T10:39:21Z"}
+{"check":"cpu_usage","host":"web-03","message":"CPU usage at 60%","service":"web","severity":"warning","timestamp":"2026-11-30T10:39:35Z"}
+{"check":"cpu_usage","host":"web-02","message":"CPU usage at 83%","service":"web","severity":"warning","timestamp":"2026-11-30T10:40:09Z"}
+{"check":"connections","host":"db-02","message":"connections back to normal","service":"db","severity":"ok","timestamp":"2026-11-30T10:40:12Z"}
+{"check":"cpu_usage","host":"web-02","message":"CPU usage at 66%","service":"web","severity":"warning","timestamp":"2026-11-30T10:40:32Z"}
+{"check":"disk_usage","host":"db-02","message":"Disk usage at 97% on /var","service":"db","severity":"warning","timestamp":"2026-11-30T10:40:41Z"}
+{"check":"cpu_usage","host":"web-03","message":"CPU usage at 92%","service":"web","severity":"error","timestamp":"2026-11-30T10:40:53Z"}
+{"check":"http_5xx_rate","host":"web-06","message":"HTTP 5xx rate at 76% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:40:56Z"}
+{"check":"latency_p99","host":"web-02","message":"p99 latency at 750 ms","service":"web","severity":"error","timestamp":"2026-11-30T10:41:03Z"}
+{"check":"http_5xx_rate","host":"web-05","message":"HTTP 5xx rate at 91% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:41:20Z"}
+{"check":"http_5xx_rate","host":"web-05","message":"HTTP 5xx rate at 93% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:41:49Z"}
+{"check":"http_5xx_rate","host":"web-01","message":"HTTP 5xx rate at 83% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:41:59Z"}
+{"check":"cpu_usage","host":"web-01","message":"CPU usage at 91%","service":"web","severity":"warning","timestamp":"2026-11-30T10:42:05Z"}
+{"check":"http_5xx_rate","host":"web-06","message":"HTTP 5xx rate at 95% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:42:30Z"}
+{"check":"http_5xx_rate","host":"web-03","message":"HTTP 5xx rate at 98% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:42:33Z"}
+{"check":"latency_p99","host":"auth-03","message":"latency_p99 back to normal","service":"auth","severity":"ok","timestamp":"2026-11-30T10:42:35Z"}
+{"check":"http_5xx_rate","host":"web-05","message":"HTTP 5xx rate at 68% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:42:49Z"}
+{"check":"cpu_usage","host":"web-06","message":"CPU usage at 79%","service":"web","severity":"error","timestamp":"2026-11-30T10:43:12Z"}
+{"check":"latency_p99","host":"web-05","message":"p99 latency at 670 ms","service":"web","severity":"warning","timestamp":"2026-11-30T10:43:28Z"}
+{"check":"latency_p99","host":"web-06","message":"p99 latency at 830 ms","service":"web","severity":"warning","timestamp":"2026-11-30T10:43:41Z"}
+{"check":"latency_p99","host":"web-02","message":"p99 latency at 940 ms","service":"web","severity":"warning","timestamp":"2026-11-30T10:43:59Z"}
+{"check":"cpu_usage","host":"web-02","message":"CPU usage at 64%","service":"web","severity":"warning","timestamp":"2026-11-30T10:44:00Z"}
+{"check":"cpu_usage","host":"web-06","message":"CPU usage at 74%","service":"web","severity":"error","timestamp":"2026-11-30T10:44:03Z"}
+{"check":"http_5xx_rate","host":"web-02","message":"HTTP 5xx rate at 81% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:44:04Z"}
+{"check":"disk_usage","host":"search-03","message":"Disk usage at 87% on /var","service":"search","severity":"info","timestamp":"2026-11-30T10:44:21Z"}
+{"check":"http_5xx_rate","host":"web-05","message":"HTTP 5xx rate at 74% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:44:35Z"}
+{"check":"cpu_usage","host":"web-04","message":"CPU usage at 94%","service":"web","severity":"error","timestamp":"2026-11-30T10:45:13Z"}
+{"check":"http_5xx_rate","host":"web-05","message":"HTTP 5xx rate at 77% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:45:15Z"}
+{"check":"http_5xx_rate","host":"web-01","message":"HTTP 5xx rate at 81% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:45:55Z"}
+{"check":"http_5xx_rate","host":"web-06","message":"HTTP 5xx rate at 96% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:45:59Z"}
+{"check":"heap_usage","host":"search-02","message":"JVM heap usage at 87%","service":"search","severity":"warning","timestamp":"2026-11-30T10:46:04Z"}
+{"check":"latency_p99","host":"web-02","message":"p99 latency at 660 ms","service":"web","severity":"warning","timestamp":"2026-11-30T10:46:06Z"}
+{"check":"cpu_usage","host":"web-04","message":"CPU usage at 90%","service":"web","severity":"warning","timestamp":"2026-11-30T10:46:15Z"}
+{"check":"cpu_usage","host":"web-04","message":"CPU usage at 87%","service":"web","severity":"error","timestamp":"2026-11-30T10:46:22Z"}
+{"check":"latency_p99","host":"web-04","message":"p99 latency at 630 ms","service":"web","severity":"warning","timestamp":"2026-11-30T10:46:55Z"}
+{"check":"cpu_usage","host":"web-04","message":"CPU usage at 87%","service":"web","severity":"warning","timestamp":"2026-11-30T10:47:08Z"}
+{"check":"http_5xx_rate","host":"web-02","message":"HTTP 5xx rate at 72% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:47:12Z"}
+{"check":"cpu_usage","host":"web-06","message":"CPU usage at 66%","service":"web","severity":"error","timestamp":"2026-11-30T10:47:41Z"}
+{"check":"http_5xx_rate","host":"web-04","message":"HTTP 5xx rate at 81% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:47:46Z"}
+{"check":"http_5xx_rate","host":"web-03","message":"HTTP 5xx rate at 75% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:48:29Z"}
+{"check":"http_5xx_rate","host":"web-01","message":"HTTP 5xx rate at 94% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:48:41Z"}
+{"check":"http_5xx_rate","host":"web-04","message":"HTTP 5xx rate at 95% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:48:51Z"}
+{"check":"http_5xx_rate","host":"web-01","message":"HTTP 5xx rate at 75% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:48:59Z"}
+{"check":"http_5xx_rate","host":"web-04","message":"HTTP 5xx rate at 84% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:49:00Z"}
+{"check":"latency_p99","host":"web-04","message":"p99 latency at 870 ms","service":"web","severity":"error","timestamp":"2026-11-30T10:49:18Z"}
+{"check":"http_5xx_rate","host":"web-04","message":"HTTP 5xx rate at 90% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:49:31Z"}
+{"check":"http_5xx_rate","host":"web-04","message":"HTTP 5xx rate at 63% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:49:57Z"}
+{"check":"http_5xx_rate","host":"web-03","message":"HTTP 5xx rate at 63% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:50:13Z"}
+{"check":"cpu_usage","host":"web-06","message":"CPU usage at 69%","service":"web","severity":"error","timestamp":"2026-11-30T10:50:31Z"}
+{"check":"cpu_usage","host":"web-06","message":"CPU usage at 63%","service":"web","severity":"warning","timestamp":"2026-11-30T10:50:34Z"}
+{"check":"disk_usage","host":"search-02","message":"Disk usage at 62% on /var","service":"search","severity":"error","timestamp":"2026-11-30T10:50:37Z"}
+{"check":"cpu_usage","host":"web-06","message":"CPU usage at 95%","service":"web","severity":"error","timestamp":"2026-11-30T10:50:50Z"}
+{"check":"cpu_usage","host":"web-03","message":"CPU usage at 63%","service":"web","severity":"error","timestamp":"2026-11-30T10:51:03Z"}
+{"check":"cpu_usage","host":"web-04","message":"CPU usage at 93%","service":"web","severity":"warning","timestamp":"2026-11-30T10:51:32Z"}
+{"check":"http_5xx_rate","host":"web-01","message":"HTTP 5xx rate at 65% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:51:32Z"}
+{"check":"http_5xx_rate","host":"web-01","message":"HTTP 5xx rate at 64% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:51:38Z"}
+{"check":"http_5xx_rate","host":"web-05","message":"HTTP 5xx rate at 86% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:52:05Z"}
+{"check":"latency_p99","host":"api-02","message":"p99 latency at 970 ms","service":"api","severity":"warning","timestamp":"2026-11-30T10:52:19Z"}
+{"check":"cpu_usage","host":"web-02","message":"CPU usage at 67%","service":"web","severity":"error","timestamp":"2026-11-30T10:52:25Z"}
+{"check":"cpu_usage","host":"web-05","message":"CPU usage at 93%","service":"web","severity":"error","timestamp":"2026-11-30T10:52:36Z"}
+{"check":"cpu_usage","host":"web-02","message":"CPU usage at 98%","service":"web","severity":"warning","timestamp":"2026-11-30T10:52:37Z"}
+{"check":"latency_p99","host":"web-01","message":"p99 latency at 890 ms","service":"web","severity":"error","timestamp":"2026-11-30T10:53:00Z"}
+{"check":"latency_p99","host":"web-03","message":"p99 latency at 800 ms","service":"web","severity":"error","timestamp":"2026-11-30T10:53:13Z"}
+{"check":"cpu_usage","host":"web-06","message":"CPU usage at 89%","service":"web","severity":"error","timestamp":"2026-11-30T10:53:19Z"}
+{"check":"http_5xx_rate","host":"web-03","message":"HTTP 5xx rate at 68% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:53:25Z"}
+{"check":"cpu_usage","host":"web-05","message":"CPU usage at 64%","service":"web","severity":"warning","timestamp":"2026-11-30T10:54:06Z"}
+{"check":"http_5xx_rate","host":"web-03","message":"HTTP 5xx rate at 70% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:54:18Z"}
+{"check":"cpu_usage","host":"web-02","message":"CPU usage at 76%","service":"web","severity":"warning","timestamp":"2026-11-30T10:54:32Z"}
+{"check":"http_5xx_rate","host":"web-03","message":"HTTP 5xx rate at 64% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:54:56Z"}
+{"check":"http_5xx_rate","host":"web-03","message":"HTTP 5xx rate at 66% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:55:07Z"}
+{"check":"cpu_usage","host":"web-05","message":"CPU usage at 66%","service":"web","severity":"error","timestamp":"2026-11-30T10:55:19Z"}
+{"check":"cpu_usage","host":"web-06","message":"CPU usage at 60%","service":"web","severity":"warning","timestamp":"2026-11-30T10:55:33Z"}
+{"check":"latency_p99","host":"web-05","message":"p99 latency at 790 ms","service":"web","severity":"warning","timestamp":"2026-11-30T10:55:45Z"}
+{"check":"queue_depth","host":"queue-02","message":"Queue depth at 6500 messages","service":"queue","severity":"warning","timestamp":"2026-11-30T10:55:59Z"}
+{"check":"login_failures","host":"auth-01","message":"Login failures at 77 per minute","service":"auth","severity":"warning","timestamp":"2026-11-30T10:56:01Z"}
+{"check":"cpu_usage","host":"web-05","message":"CPU usage at 77%","service":"web","severity":"error","timestamp":"2026-11-30T10:56:09Z"}
+{"check":"latency_p99","host":"web-05","message":"p99 latency at 810 ms","service":"web","severity":"error","timestamp":"2026-11-30T10:56:13Z"}
+{"check":"cpu_usage","host":"web-04","message":"CPU usage at 63%","service":"web","severity":"warning","timestamp":"2026-11-30T10:56:16Z"}
+{"check":"http_5xx_rate","host":"web-06","message":"HTTP 5xx rate at 76% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:56:40Z"}
+{"check":"cpu_usage","host":"web-03","message":"CPU usage at 88%","service":"web","severity":"error","timestamp":"2026-11-30T10:57:10Z"}
+{"check":"http_5xx_rate","host":"web-01","message":"HTTP 5xx rate at 68% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:57:21Z"}
+{"check":"http_5xx_rate","host":"web-06","message":"HTTP 5xx rate at 77% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:57:27Z"}
+{"check":"cpu_usage","host":"web-06","message":"CPU usage at 95%","service":"web","severity":"warning","timestamp":"2026-11-30T10:57:27Z"}
+{"check":"http_5xx_rate","host":"web-01","message":"HTTP 5xx rate at 69% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:58:04Z"}
+{"check":"cpu_usage","host":"web-05","message":"CPU usage at 87%","service":"web","severity":"warning","timestamp":"2026-11-30T10:58:09Z"}
+{"check":"http_5xx_rate","host":"web-01","message":"HTTP 5xx rate at 83% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:58:19Z"}
+{"check":"cpu_usage","host":"web-01","message":"CPU usage at 83%","service":"web","severity":"warning","timestamp":"2026-11-30T10:58:53Z"}
+{"check":"http_5xx_rate","host":"web-03","message":"HTTP 5xx rate at 75% over the last 5 minutes","service":"web","severity":"critical","timestamp":"2026-11-30T10:59:13Z"}
+{"check":"cpu_usage","host":"web-01","message":"CPU usage at 95%","service":"web","severity":"error","timestamp":"2026-11-30T10:59:22Z"}
+{"check":"latency_p99","host":"web-05","message":"p99 latency at 690 ms","service":"web","severity":"warning","timestamp":"2026-11-30T10:59:47Z"}
+{"check":"http_5xx_rate","host":"web-02","message":"HTTP 5xx rate at 71% over the last 5 minutes","service":"web","severity":"error","timestamp":"2026-11-30T10:59:51Z"}
+{"check":"memory_usage","host":"cache-01","message":"Memory usage at 70%","service":"cache","severity":"error","timestamp":"2026-11-30T11:00:15Z"}
+{"check":"consumer_lag","host":"queue-02","message":"Consumer lag at 9700 messages","service":"queue","severity":"warning","timestamp":"2026-11-30T11:00:42Z"}
+{"check":"http_5xx_rate","host":"web-01","message":"http_5xx_rate back to normal","service":"web","severity":"ok","timestamp":"2026-11-30T11:02:00Z"}
+{"check":"memory_usage","host":"cache-01","message":"memory_usage back to normal","service":"cache","severity":"ok","timestamp":"2026-11-30T11:02:15Z"}
+{"check":"http_5xx_rate","host":"web-02","message":"http_5xx_rate back to normal","service":"web","severity":"ok","timestamp":"2026-11-30T11:03:00Z"}
+{"check":"disk_usage","host":"search-03","message":"Disk usage at 94% on /var","service":"search","severity":"critical","timestamp":"2026-11-30T11:03:34Z"}
+{"check":"memory_usage","host":"cache-01","message":"Memory usage at 66%","service":"cache","severity":"error","timestamp":"2026-11-30T11:04:15Z"}
+{"check":"login_failures","host":"auth-01","message":"login_failures back to normal","service":"auth","severity":"ok","timestamp":"2026-11-30T11:04:45Z"}
+{"check":"memory_usage","host":"cache-01","message":"memory_usage back to normal","service":"cache","severity":"ok","timestamp":"2026-11-30T11:06:15Z"}
+{"check":"memory_usage","host":"cache-01","message":"Memory usage at 84%","service":"cache","severity":"error","timestamp":"2026-11-30T11:08:15Z"}
+{"check":"index_lag","host":"search-03","message":"Search index lag at 86 s","service":"search","severity":"warning","timestamp":"2026-11-30T11:09:37Z"}
+{"check":"memory_usage","host":"cache-01","message":"memory_usage back to normal","service":"cache","severity":"ok","timestamp":"2026-11-30T11:10:15Z"}
+{"check":"disk_usage","host":"search-03","message":"disk_usage back to normal","service":"search","severity":"ok","timestamp":"2026-11-30T11:11:52Z"}
+{"check":"queue_depth","host":"queue-02","message":"Queue depth at 7200 messages","service":"queue","severity":"info","timestamp":"2026-11-30T11:12:08Z"}
+{"check":"memory_usage","host":"cache-01","message":"Memory usage at 62%","service":"cache","severity":"error","timestamp":"2026-11-30T11:12:15Z"}
+{"check":"queue_depth","host":"queue-02","message":"queue_depth back to normal","service":"queue","severity":"ok","timestamp":"2026-11-30T11:16:09Z"}
+{"check":"cpu_usage","host":"web-02","message":"CPU usage at 67%","service":"web","severity":"warning","timestamp":"2026-11-30T11:17:34Z"}
+{"check":"login_failures","host":"auth-01","message":"Login failures at 82 per minute","service":"auth","severity":"critical","timestamp":"2026-11-30T11:20:30Z"}
+{"check":"disk_usage","host":"queue-03","message":"Disk usage at 81% on /var","service":"queue","severity":"info","timestamp":"2026-11-30T11:21:32Z"}
+{"check":"login_failures","host":"auth-02","message":"Login failures at 79 per minute","service":"auth","severity":"critical","timestamp":"2026-11-30T11:22:30Z"}
+{"check":"disk_usage","host":"web-02","message":"Disk usage at 91% on /var","service":"web","severity":"error","timestamp":"2026-11-30T11:22:32Z"}
+{"check":"cpu_usage","host":"web-02","message":"cpu_usage back to normal","service":"web","severity":"ok","timestamp":"2026-11-30T11:23:01Z"}
+{"check":"evictions","host":"cache-03","message":"Cache evictions at 690 per second","service":"cache","severity":"info","timestamp":"2026-11-30T11:28:12Z"}
+{"check":"disk_usage","host":"db-01","message":"Disk usage at 74% on /var","service":"db","severity":"warning","timestamp":"2026-11-30T11:38:15Z"}
+{"check":"index_lag","host":"search-02","message":"Search index lag at 89 s","service":"search","severity":"warning","timestamp":"2026-11-30T11:40:05Z"}
+{"check":"disk_usage","host":"queue-03","message":"Disk usage at 74% on /var","service":"queue","severity":"critical","timestamp":"2026-11-30T11:43:06Z"}
+{"check":"latency_p99","host":"web-06","message":"p99 latency at 640 ms","service":"web","severity":"warning","timestamp":"2026-11-30T11:43:54Z"}
+{"check":"disk_usage","host":"db-01","message":"disk_usage back to normal","service":"db","severity":"ok","timestamp":"2026-11-30T11:44:52Z"}
+{"check":"connections","host":"db-03","message":"Connection pool at 97% of max","service":"db","severity":"critical","timestamp":"2026-11-30T11:47:17Z"}
+{"check":"cpu_usage","host":"auth-03","message":"CPU usage at 73%","service":"auth","severity":"warning","timestamp":"2026-11-30T11:54:11Z"}
+{"check":"queue_depth","host":"queue-01","message":"Queue depth at 8000 messages","service":"queue","severity":"info","timestamp":"2026-11-30T11:58:03Z"}
+{"check":"cpu_usage","host":"auth-03","message":"cpu_usage back to normal","service":"auth","severity":"ok","timestamp":"2026-11-30T11:58:57Z"}
+{"check":"evictions","host":"cache-02","message":"Cache evictions at 650 per second","service":"cache","severity":"info","timestamp":"2026-11-30T12:08:19Z"}
+{"check":"hit_ratio","host":"cache-02","message":"Cache hit ratio dropped to 88%","service":"cache","severity":"warning","timestamp":"2026-11-30T12:13:45Z"}
+{"check":"evictions","host":"cache-02","message":"Cache evictions at 900 per second","service":"cache","severity":"error","timestamp":"2026-11-30T12:16:25Z"}
+{"check":"http_5xx_rate","host":"web-06","message":"HTTP 5xx rate at 64% over the last 5 minutes","service":"web","severity":"info","timestamp":"2026-11-30T12:16:51Z"}
+{"check":"latency_p99","host":"auth-02","message":"p99 latency at 890 ms","service":"auth","severity":"warning","timestamp":"2026-11-30T12:17:53Z"}
+{"check":"memory_usage","host":"api-02","message":"Memory usage at 98%","service":"api","severity":"info","timestamp":"2026-11-30T12:18:37Z"}
+{"check":"memory_usage","host":"api-04","message":"Memory usage at 91%","service":"api","severity":"warning","timestamp":"2026-11-30T12:19:29Z"}
+{"check":"memory_usage","host":"api-04","message":"Memory usage at 91%","service":"api","severity":"warning","timestamp":"2026-11-30T12:19:29Z"}
+{"check":"memory_usage","host":"api-04","message":"Memory usage at 91%","service":"api","severity":"warning","timestamp":"2026-11-30T12:19:29Z"}
+{"check":"http_5xx_rate","host":"web-06","message":"http_5xx_rate back to normal","service":"web","severity":"ok","timestamp":"2026-11-30T12:25:23Z"}
+{"check":"cpu_usage","host":"api-04","message":"CPU usage at 71%","service":"api","severity":"critical","timestamp":"2026-11-30T12:27:42Z"}
+{"check":"cpu_usage","host":"api-01","message":"CPU usage at 81%","service":"api","severity":"critical","timestamp":"2026-11-30T12:28:05Z"}
+{"check":"evictions","host":"cache-01","message":"Cache evictions at 810 per second","service":"cache","severity":"warning","timestamp":"2026-11-30T12:29:57Z"}
+{"check":"disk_usage","host":"search-01","message":"Disk usage at 74% on /var","service":"search","severity":"warning","timestamp":"2026-11-30T12:30:45Z"}
+{"check":"disk_usage","host":"search-02","message":"Disk usage at 74% on /var","service":"search","severity":"warning","timestamp":"2026-11-30T12:32:25Z"}
+{"check":"disk_usage","host":"search-03","message":"Disk usage at 61% on /var","service":"search","severity":"warning","timestamp":"2026-11-30T12:34:05Z"}
+{"check":"consumer_lag","host":"queue-01","message":"Consumer lag at 6600 messages","service":"queue","severity":"info","timestamp":"2026-11-30T12:34:19Z"}
+{"check":"cpu_usage","host":"api-04","message":"cpu_usage back to normal","service":"api","severity":"ok","timestamp":"2026-11-30T12:34:24Z"}
+{"check":"http_5xx_rate","host":"payments-04","message":"HTTP 5xx rate at 64% over the last 5 minutes","service":"payments","severity":"warning","timestamp":"2026-11-30T12:37:34Z"}
+{"check":"latency_p99","host":"api-04","message":"p99 latency at 600 ms","service":"api","severity":"info","timestamp":"2026-11-30T12:39:18Z"}
+{"check":"disk_usage","host":"web-06","message":"Disk usage at 93% on /var","service":"web","severity":"error","timestamp":"2026-11-30T12:41:02Z"}
+{"check":"connections","host":"db-02","message":"Connection pool at 80% of max","service":"db","severity":"warning","timestamp":"2026-11-30T12:43:56Z"}
+{"check":"cpu_usage","host":"auth-03","message":"CPU usage at 97%","service":"auth","severity":"critical","timestamp":"2026-11-30T12:44:56Z"}
+{"check":"disk_usage","host":"web-06","message":"disk_usage back to normal","service":"web","severity":"ok","timestamp":"2026-11-30T12:45:38Z"}
+{"check":"latency_p99","host":"api-04","message":"latency_p99 back to normal","service":"api","severity":"ok","timestamp":"2026-11-30T12:46:01Z"}
+{"check":"disk_usage","host":"search-01","message":"Disk usage at 96% on /var","service":"search","severity":"info","timestamp":"2026-11-30T12:50:05Z"}
+{"check":"queue_depth","host":"queue-01","message":"Queue depth at 8200 messages","service":"queue","severity":"info","timestamp":"2026-11-30T12:54:08Z"}
